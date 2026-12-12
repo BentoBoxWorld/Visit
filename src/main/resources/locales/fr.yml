@@ -12,8 +12,10 @@ visit:
         parameters: "<joueur>"
       configure:
         description: ouvre le menu qui permet de gérer les paramètres de visite.
+        parameters: ""
       set-location:
         description: permet de changer l'emplacement d'apparition des visiteurs.
+        parameters: ""
   gui:
     titles:
       choose: "&0&l Choisir l'île"
@@ -24,50 +26,50 @@ visit:
     buttons:
       previous:
         name: "&f&l Page précédente"
-        description: "&7 Passer à la page [numéro]"
+        description: "&7 Passer à la page [number]"
       next:
         name: "&f&l Page suivante"
-        description: "&7 Passer à la page [numéro]"
+        description: "&7 Passer à la page [number]"
       search:
         name: "&f&l Rechercher"
         description: |-
           &7 Rechercher une
           &7 île.
-        search: "&b Valeur : [valeur]"
+        search: "&b Valeur : [value]"
       filter:
         name: "&f&l Filtre"
         description: |-
           &7 Permet d'afficher uniquement
           &7 îles filtrées.
-        value: "&7 Filtre actif : [valeur]"
+        value: "&7 Filtre actif : [value]"
         all_islands: "&b&o aucun"
         online_islands: "&b&o en ligne"
         can_visit: "&b&o visitable"
       island:
-        name: "&f&l [nom]"
+        name: "&f&l [name]"
         description: |-
-          [propriétaire]
-          [membres]
-          [personne en ligne]
-          [paiement]
-          [pas de visite]
-        owner: "&7&l Propriétaire : &r&b [joueur]"
+          [owner]
+          [members]
+          [noone-online]
+          [payment]
+          [no-visit]
+        owner: "&7&l Propriétaire : &r&b [player]"
         members-title: "&7&l Membres :"
-        member: "&b - [joueur]"
+        member: "&b - [player]"
         unknown: inconnu
         noone-online: |-
           &7 Aucun des membres de l'île
           &7 n'est en ligne.
         payment: |-
-          &7 Cela coûte [nombre] pour visiter
+          &7 Cela coûte [number] pour visiter
           &7 cette île.
-        no-visit: "&c Vous ne pouvez pas visiter l'île."
+        no-visit: "&c Tu ne peux pas visiter l'île."
       payment:
         name: "&f&l Prix"
         description: |-
           &7 Permet de modifier le prix
-          &7 pour visiter votre île.
-          &7 Pix actuel : &b&o [nombre]
+          &7 pour visiter ton île.
+          &7 Pix actuel : &b&o [number]
       offline:
         name: "&f&l Visites hors ligne"
         description: |-
@@ -108,13 +110,13 @@ visit:
         description: |-
           &7 Permet de définir le montant de la taxe
           & 7 pour visiter l'île.
-        value: "&7 Taxe actuelle : &b&o [nombre]"
+        value: "&7 Taxe actuelle : &b&o [number]"
       default_payment:
         name: "&f&l Paiement par défaut"
         description: |-
           &7 Permet de modifier le paiement
           &7 valeur.
-        value: "&7 Paiement en cours : &b&o [nombre]"
+        value: "&7 Paiement en cours : &b&o [number]"
       default_offline:
         name: "&f&l Déconnecté par défaut"
         description: |-
@@ -175,15 +177,15 @@ visit:
           &7 pour visiter leur île.
           &7 0 ou ci-dessous désactive tout
           &7 limitations.
-        value: "&7 Valeur maximale : &b&o [nombre]"
+        value: "&7 Valeur maximale : &b&o [number]"
       cancel:
         name: "&f&l Annuler"
         description: |-
           &7 Annuler et revenir à
           &7 menu précédent.
       material:
-        name: "&f&l [matériel]"
-        description: "&7 Identifiant du matériau : [identifiant]"
+        name: "&f&l [material]"
+        description: "&7 Identifiant du matériau : [id]"
     tips:
       click-to-switch: "&e Cliquez sur &7 pour changer."
       click-to-previous: "&e Cliquez sur &7 pour afficher la page précédente."
@@ -205,21 +207,21 @@ visit:
   errors:
     no-islands: "&r&c Il n'y a pas d'îles à visiter dans [gamemode] !"
     noone-is-online: "&r&c Personne de cette île n'est en ligne !"
-    not-enough-credits: "&r&c Vous n'avez pas assez d'argent. Frais de visite &l&4
-      $[nombre]."
-    not-enough-credits-bank: "&r&c Vous n'avez pas assez d'argent sur votre compte
-      bancaire. Frais de visite &l&4 $[nombre]."
-    cannot-withdraw-credits: "&r&c Impossible de retirer &l&4 $[nombre] &r&c de votre
+    not-enough-credits: "&r&c Tu n'as pas assez d'argent. Frais de visite &l&4
+      $[number]."
+    not-enough-credits-bank: "&r&c Tu n'as pas assez d'argent sur ton compte
+      bancaire. Frais de visite &l&4 $[number]."
+    cannot-withdraw-credits: "&r&c Impossible de retirer &l&4 $[number] &r&c de ton
       compte ! L'opération est annulée."
-    cannot-deposit-credits: "&r&c Impossible de déposer &l&4 $ [nombre] &r&c sur le
+    cannot-deposit-credits: "&r&c Impossible de déposer &l&4 $ [number] &r&c sur le
       compte du propriétaire de l'île ! L'opération est annulée."
-    not-in-overworld: "&rv Vous devez être dans l'overworld pour changer le lieu d'apparition
+    not-in-overworld: "&rv Tu dois être dans l'overworld pour changer le lieu d'apparition
       des visiteurs ! L'opération est annulée."
-    not-in-protected-area: "&r&c Vous devez être dans la zone protégée de votre île !
+    not-in-protected-area: "&r&c Tu dois être dans la zone protégée de ton île !
       L'opération est annulée."
     not-safe-location: "&r&c Impossible de définir cet emplacement, il n'est pas sûr
       pour la téléportation ! L'opération est annulée."
-    not-in-correct-world: "&r&c Vous n'êtes pas dans le monde [gamemode] ! L'opération
+    not-in-correct-world: "&r&c Tu n'es pas dans le monde [gamemode] ! L'opération
       est annulée."
   conversations:
     confirm-string: vrai, sur, oui, confirmer, y, valide, correct
@@ -228,29 +230,29 @@ visit:
     exit-string: annuler, quitter, quitter
     cancelled: "&c Conversation annulée !"
     prefix: "&l&6 [BentoBox] : &r"
-    numeric-only: "&c La [valeur] donnée n'est pas un nombre !"
-    not-valid-value: "&c Le nombre donné [valeur] n'est pas valide. Elle doit être
+    numeric-only: "&c La [value] donnée n'est pas un nombre !"
+    not-valid-value: "&c Le nombre donné [value] n'est pas valide. Elle doit être
       supérieure à [min] et inférieure à [max] !"
     write-search: "&e Veuillez saisir une valeur de recherche. (écrire 'annuler' pour
       quitter)"
     search-updated: "&a Valeur de recherche mise à jour."
     input-number: "&e Veuillez saisir un numéro dans le chat."
-    confirm-island-data-deletion: "&e Confirmez que vous souhaitez supprimer toutes
+    confirm-island-data-deletion: "&e Confirme que tu souhaites supprimer toutes
       les données utilisateur de la base de données pour [gamemode]."
     user-data-removed: "&a Succès, toutes les données utilisateur pour [gamemode]
       ont été supprimées !"
     spawn-point-updated: "&a Succès, le point d'apparition est modifié !"
-    visit-payment: "&e Visiter &l&6 [propriétaire] &r&e l'île coûtera &l&6 $[paiement]."
-    visit-paid: "&e Vous avez payé &l&6 $[paiement] &r&e pour visiter &l&6 [propriétaire]
+    visit-payment: "&e Visiter &l&6 [owner] &r&e l'île coûtera &l&6 $[payment]."
+    visit-paid: "&e Tu as payé &l&6 $[payment] &r&e pour visiter &l&6 [owner]
       &r&e l'île."
-    visit-paid-bank: "&e Vous avez payé &l&6 $[paiement] &r&e depuis votre compte
-      bancaire pour visiter &l&6 [propriétaire] &r&e l'île."
-    visit-earn: "&l&6 [joueur] &r&e vous a payé &l&6 $[paiement] &r&e pour visiter
-      votre île."
-    visit-earn-bank: "&l&6 [joueur] &r&e déposé dans votre banque &l&6 $[paiement]
-      &r&e pour visiter votre île."
-    player-visiting-island: "&e Joueur &l&6 [joueur] &r&e a visité votre île."
-    player-leaves-island: "&e Joueur &l&6 [player] &r&e a quitté votre île."
+    visit-paid-bank: "&e Tu as payé &l&6 $[payment] &r&e depuis ton compte
+      bancaire pour visiter &l&6 [owner] &r&e l'île."
+    visit-earn: "&l&6 [player] &r&e t'a payé &l&6 $[payment] &r&e pour visiter
+      ton île."
+    visit-earn-bank: "&l&6 [player] &r&e déposé dans ta banque &l&6 $[payment]
+      &r&e pour visiter ton île."
+    player-visiting-island: "&e Joueur &l&6 [player] &r&e a visité ton île."
+    player-leaves-island: "&e Joueur &l&6 [player] &r&e a quitté ton île."
 protection:
   flags:
     ALLOW_VISITS_FLAG:
