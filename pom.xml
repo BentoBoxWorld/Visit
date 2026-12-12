@@ -50,7 +50,7 @@
         <!-- More visible way how to change dependency versions -->
         <paper.version>26.3.build.231-stable</paper.version>
         <!-- BentoBox API version -->
-        <bentobox.version>3.25.0-SNAPSHOT</bentobox.version>
+        <bentobox.version>3.25.0</bentobox.version>
         <bank.version>1.4.0</bank.version>
         <vault.version>1.7</vault.version>
         <!-- Panel Utils version -->
