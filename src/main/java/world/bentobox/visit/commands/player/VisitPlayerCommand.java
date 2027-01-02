@@ -132,7 +132,7 @@ public class VisitPlayerCommand extends DelayedTeleportCommand
             // Open panel. No checks required.
             return true;
         }
-        else if (args.size() == 1 || args.size() == 2 && Objects.equals(args.get(1), "bypass"))
+        else if (args.size() == 1 || isBypass(args))
         {
             UUID targetUUID = Util.getUUID(args.get(0));
 
@@ -145,6 +145,15 @@ public class VisitPlayerCommand extends DelayedTeleportCommand
             {
                 // Use getIsland as it returns island even if player is in team.
                 this.island = this.getIslands().getIsland(this.getWorld(), targetUUID);
+
+                if (args.size() == 3)
+                {
+                    // The GUI names the clicked island, as the owner may have more than one.
+                    this.island = this.getIslands().getIslands(this.getWorld(), targetUUID).stream().
+                        filter(i -> i.getUniqueId().equals(args.get(2))).
+                        findFirst().
+                        orElse(this.island);
+                }
 
                 if (this.island == null)
                 {
@@ -166,6 +175,15 @@ public class VisitPlayerCommand extends DelayedTeleportCommand
 
 
     /**
+     * @return true if the arguments are "name bypass" with an optional island ID.
+     */
+    private static boolean isBypass(List<String> args)
+    {
+        return (args.size() == 2 || args.size() == 3) && Objects.equals(args.get(1), "bypass");
+    }
+
+
+    /**
      * Defines what will be executed when this command is run.
      *
      * @param user the {@link User} who is executing this command.
@@ -177,7 +195,7 @@ public class VisitPlayerCommand extends DelayedTeleportCommand
     @Override
     public boolean execute(User user, String label, List<String> args)
     {
-        boolean bypass = args.size() == 2 && Objects.equals(args.get(1), "bypass");
+        boolean bypass = isBypass(args);
 
         if (args.isEmpty())
         {

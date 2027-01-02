@@ -881,7 +881,8 @@ public class VisitPanel
 
         this.addon.log(this.user.getName() + " called: `" + this.label + " " + command + " " + this.clickedIsland.getOwner() + " bypass`");
         // Confirmation is done via GUI. Bypass.
-        this.user.performCommand(this.label + " " + command + " " + this.clickedIsland.getOwner() + " bypass");
+        this.user.performCommand(this.label + " " + command + " " + this.clickedIsland.getOwner() + " bypass " +
+            this.clickedIsland.getUniqueId());
 
         // Close inventory
         this.user.closeInventory();
